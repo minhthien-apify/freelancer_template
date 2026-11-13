@@ -30,14 +30,15 @@
         align-items: stretch;
         height: 100vh;
         height: 100dvh;
-        overflow: auto;
+        overflow: hidden;
       }
 
       #clearly-scope-project-8swxjo {
         box-sizing: border-box;
+        /* display: block; */
         flex: 0 0 calc(65% - 16px);
         width: calc(65% - 16px);
-        height: calc(100% - 16px);
+        max-height: calc(100% - 16px);
         margin: 8px;
         border: 0;
         min-height: 0;
@@ -104,13 +105,15 @@
         }
 
         #clearly-scope-project-8swxjo {
-          flex-basis: auto;
+          flex-basis: calc(65% - 16px);
           width: calc(100% - 16px);
+          height: calc(65% - 16px);
         }
 
         #dynamic-floating-item {
-          flex-basis: auto;
+          flex-basis: calc(35% - 16px);
           width: calc(100% - 16px);
+          height: calc(35% - 16px);
           padding: 10px 12px;
         }
       }
@@ -123,7 +126,7 @@
         title="Cost estimate and order form"
         src="https://clientform.duckdns.org/forms/clearly-scope-project-8swxjo"
         loading="eager"
-        scrolling="auto"
+        scrolling="yes"
       ></iframe>
       <div id="dynamic-floating-item">
         <!-- <hr
