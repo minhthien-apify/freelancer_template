@@ -90,13 +90,21 @@
       }
 
       #store-results {
-        max-height: 320px;
+        align-self: stretch;
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        max-height: none;
         overflow: auto;
         padding-left: 20px;
       }
 
       #store-results li + li {
         margin-top: 12px;
+      }
+
+      a{
+        text-decoration: none;
       }
 
       @media (max-width: 480px) {
