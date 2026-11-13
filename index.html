@@ -187,6 +187,21 @@
 
     <script src="https://opnform.com/widgets/opnform-sdk.min.js"></script>
     <script>
+      const formSlug = "clearly-scope-project-8swxjo";
+
+      function updateScrolling() {
+        const form = opnform.get(formSlug);
+        if (!form) return;
+
+        const iframe = document.querySelector(`iframe#${formSlug}`);
+        if (iframe) {
+          iframe.setAttribute("scrolling", "yes");
+          iframe.style.overflow = "hidden";
+        }
+      }
+
+      opnform.on("ready", updateScrolling);
+
       opnform.on("submit", function (data) {
         console.log("Form submitted:", data);
       });
