@@ -59,9 +59,7 @@
       }
 
       #search-store-button:hover,
-      #search-store-button:focus-visible,
-      #submit-form-button:hover,
-      #submit-form-button:focus-visible {
+      #search-store-button:focus-visible {
         background-color: #2563eb;
         color: #fff;
       }
@@ -113,12 +111,7 @@
         loading="lazy"
       ></iframe>
       <div id="dynamic-floating-item">
-        <span id="floating-status" role="status" aria-live="polite">
-          Estimated total: $0.00
-        </span>
-        <button id="submit-form-button" type="button">Submit form</button>
-
-        <hr
+        <!-- <hr
           style="
             align-self: stretch;
             color: inherit;
@@ -155,7 +148,7 @@
             background-repeat: repeat-x;
             border: 0;
           "
-        />
+        /> -->
         <br />
 
         <!-- <hr> -->
@@ -178,24 +171,6 @@
     <script>
       opnform.on("submit", function (data) {
         console.log("Form submitted:", data);
-      });
-
-      opnform.on("pageChange", (event) => {
-        const floatingStatus = document.getElementById("floating-status");
-        console.log("detected page cahnge");
-
-        if (event.currentPage === 1) {
-          floatingStatus.textContent = "Page 1: Filling out basics...";
-        } else if (event.currentPage === 2) {
-          floatingStatus.textContent = "Almost done! Page 2...";
-        }
-      });
-
-      const formSlug = "clearly-scope-project-8swxjo";
-      const floatingElement = document.getElementById("dynamic-floating-item");
-      const currencyFormatter = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
       });
 
       const searchButton = document.getElementById("search-store-button");
@@ -287,38 +262,6 @@
           searchButton.disabled = false;
         }
       });
-
-      function updateEstimatedTotal() {
-        const form = opnform.get(formSlug);
-        if (!form) return;
-      }
-
-      opnform.on("ready", updateEstimatedTotal);
-      opnform.on("dataChange", (data) => {
-        console.log("Form data changed:", data);
-        updateEstimatedTotal();
-      });
-
-      document
-        .getElementById("submit-form-button")
-        // .addEventListener("click", async () => {
-        .addEventListener("click", async () => {
-          const form = opnform.get(formSlug);
-          if (!form) {
-            console.error(`Unable to find OpnForm form "${formSlug}".`);
-            return;
-          }
-          const approvalFieldId = "d9e4aa98-8542-4830-807a-7a190618e184";
-
-          try {
-            await form.setField(approvalFieldId, "Approved");
-            await form.submit();
-          } catch (error) {
-            console.error("Form submission failed:", error);
-          } finally {
-            await form.setField(approvalFieldId, "");
-          }
-        });
     </script>
   </body>
 </html>
